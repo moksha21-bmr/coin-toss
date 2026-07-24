@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Toss — Cricket Coin Flip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="stadium-glow"></div>
+
+  <main class="app">
+
+    <header class="scoreboard-header">
+      <span class="eyebrow">MATCH DAY</span>
+      <h1 class="title">THE TOSS</h1>
+      <p class="subtitle">Flip the coin. Call the game.</p>
+    </header>
+
+    <section class="teams-panel" aria-label="Set team names">
+      <div class="team-field team-field--home">
+        <label for="teamHome">Team calling <strong>HEADS</strong></label>
+        <input id="teamHome" type="text" maxlength="18" placeholder="Team A" value="Team A" />
+      </div>
+
+      <div class="vs-divider">
+        <span>VS</span>
+      </div>
+
+      <div class="team-field team-field--away">
+        <label for="teamAway">Team calling <strong>TAILS</strong></label>
+        <input id="teamAway" type="text" maxlength="18" placeholder="Team B" value="Team B" />
+      </div>
+    </section>
+
+    <section class="coin-stage" aria-live="polite">
+
+      <div class="coin-scene">
+        <div class="coin" id="coin">
+          <div class="coin-face coin-face--heads">
+            <svg viewBox="0 0 200 200" class="face-art">
+              <circle cx="100" cy="100" r="94" class="ring-outer"/>
+              <circle cx="100" cy="100" r="80" class="ring-inner"/>
+              <g class="glyph">
+                <!-- crossed bat & ball -->
+                <rect x="96" y="34" width="8" height="100" rx="4" transform="rotate(-25 100 100)" class="bat"/>
+                <rect x="90" y="30" width="20" height="30" rx="6" transform="rotate(-25 100 100)" class="bat-blade"/>
+                <circle cx="128" cy="120" r="16" class="ball"/>
+                <path d="M118,120 Q128,110 138,120" class="seam"/>
+                <path d="M118,120 Q128,130 138,120" class="seam"/>
+              </g>
+              <text x="100" y="172" text-anchor="middle" class="face-label">HEADS</text>
+            </svg>
+          </div>
+          <div class="coin-face coin-face--tails">
+            <svg viewBox="0 0 200 200" class="face-art">
+              <circle cx="100" cy="100" r="94" class="ring-outer"/>
+              <circle cx="100" cy="100" r="80" class="ring-inner"/>
+              <g class="glyph">
+                <!-- stumps and bails -->
+                <rect x="72" y="60" width="7" height="80" class="stump"/>
+                <rect x="97" y="60" width="7" height="80" class="stump"/>
+                <rect x="122" y="60" width="7" height="80" class="stump"/>
+                <rect x="70" y="54" width="30" height="6" rx="3" class="bail"/>
+                <rect x="100" y="54" width="30" height="6" rx="3" class="bail"/>
+              </g>
+              <text x="100" y="172" text-anchor="middle" class="face-label">TAILS</text>
+            </svg>
+          </div>
+        </div>
+        <div class="coin-shadow" id="coinShadow"></div>
+      </div>
+
+      <button class="flip-btn" id="flipBtn">
+        <span class="flip-btn-label">Flip Coin</span>
+        <span class="flip-btn-sub">Toss #<span id="nextTossNumber">1</span></span>
+      </button>
+
+      <p class="result-line" id="resultLine">&nbsp;</p>
+
+    </section>
+
+    <section class="history-panel">
+      <div class="history-head">
+        <span class="history-title">Toss History</span>
+        <button class="reset-btn" id="resetBtn" title="Reset toss count">Reset</button>
+      </div>
+      <div class="history-strip" id="historyStrip">
+        <span class="history-empty">No tosses yet — flip to begin.</span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footnote">
+    Toss sequence alternates strictly: Tails, Heads, Tails, Heads … every match, every time.
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
